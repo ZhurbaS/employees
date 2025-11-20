@@ -1,0 +1,52 @@
+{
+  "employees": [
+    {
+      "fullname": "Martin short",
+      "position": "Manager",
+      "age": 80,
+      "id": 1
+    },
+    {
+      "fullname": "Francis Jones",
+      "position": "VIP",
+      "age": "65",
+      "id": 2
+    },
+    {
+      "fullname": "Marcus Morris",
+      "position": "Developer",
+      "age": "33",
+      "id": 3
+    },
+    {
+      "fullname": "Mary Thompson",
+      "position": "Designer",
+      "age": "45",
+      "id": 4
+    },
+    {
+      "fullname": "Sergii Leonidowych Zhurba",
+      "position": "Boss",
+      "age": "38",
+      "id": 5
+    },
+    {
+      "fullname": "Steve Mackburg",
+      "position": "Clerk",
+      "age": "36",
+      "id": 6
+    },
+    {
+      "fullname": "Bork",
+      "position": "Seller",
+      "age": "34",
+      "id": 7
+    },
+    {
+      "fullname": "Marcus Fink",
+      "position": "Dev",
+      "age": "99",
+      "id": 12
+    }
+  ]
+}

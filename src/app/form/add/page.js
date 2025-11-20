@@ -7,41 +7,37 @@ export default function AddPage() {
 
   return (
     <>
-      <h1>Add employee</h1>
-      <div>
-        <form action={action}>
-          <input
-            type="text"
-            id="fullname"
-            name="fullname"
-            placeholder="Enter the fullname"
-            className="form-control mb-3"
-          />
-          <input
-            type="text"
-            id="position"
-            name="position"
-            placeholder="Enter the position"
-            className="form-control mb-3"
-          />
-          <input
-            type="text"
-            id="age"
-            name="age"
-            placeholder="Enter the age"
-            className="form-control mb-3"
-          />
-          <button type="submit" className="btn btn-primary mb-3">
-            Add Employee
-          </button>
-        </form>
-        {isPending && <div>...Loading</div>}
-        {!state?.success ? (
-          <div className="text-danger">{state?.message}</div>
-        ) : (
-          <div className="text-success">{state?.message}</div>
-        )}
-      </div>
+      <h1>Add Employee</h1>
+      <form action={action}>
+        <input
+          type="text"
+          name="fullname"
+          placeholder="Enter the fullname"
+          className="form-control mb-3"
+        />
+        <input
+          type="text"
+          name="position"
+          placeholder="Enter the position"
+          className="form-control mb-3"
+        />
+        <input
+          type="number"
+          name="age"
+          placeholder="Enter the age"
+          className="form-control mb-3"
+        />
+        <button type="submit" className="btn btn-primary mb-3">
+          Add Employee
+        </button>
+      </form>
+
+      {isPending && <div>...Loading</div>}
+      {state?.message && (
+        <div className={state.success ? 'text-success' : 'text-danger'}>
+          {state.message}
+        </div>
+      )}
     </>
   );
 }

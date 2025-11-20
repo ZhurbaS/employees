@@ -4,18 +4,19 @@ import Link from 'next/link';
 import { deleteEmployee } from '@/helpers/actions';
 
 async function getEmployee(ID) {
-  const res = await fetch(` http://localhost:3004/employees/${ID}`);
-  if (!res.ok) {
-    // throw new Error('Could not find employee');
-    return notFound();
-  }
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/employees/${ID}`,
+    { cache: 'no-store' }
+  );
+
+  if (!res.ok) return notFound();
+
   return res.json();
 }
 
 export default async function EmployeeById({ params }) {
   const ID = (await params).id;
   const employee = await getEmployee(ID);
-  const deleteAction = deleteEmployee.bind(null, ID);
 
   return (
     <>
@@ -26,7 +27,7 @@ export default async function EmployeeById({ params }) {
       </div>
       <Link href={`/form/edit/${employee.id}`}>Edit Employee</Link>
       <hr />
-      <form action={deleteAction}>
+      <form action={deleteEmployee.bind(null, ID)}>
         <button type="submit">Delete user</button>
       </form>
     </>
